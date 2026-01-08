@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TXENECA - Empréstimos Rápidos | Realize Seus Sonhos em 2026</title>
+    
+    <!-- Fontes e ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIÁVEIS E RESET ===== */
+        :root {
+            /* Paleta de laranja (principal) */
+            --orange-primary: #FF6B00;
+            --orange-medium: #FF8A00;
+            --orange-light: #FFAA33;
+            --orange-dark: #E55A00;
+            --orange-gradient: linear-gradient(135deg, #FF6B00 0%, #FF8A00 50%, #FFAA33 100%);
+            
+            /* Cores complementares */
+            --dark-blue: #1A237E;
+            --light-bg: #FFF8F2;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray-medium: #757575;
+            --gray-dark: #333333;
+            --success: #4CAF50;
+            --error: #F44336;
+            
+            /* Sombras e efeitos */
+            --shadow-light: 0 5px 15px rgba(255, 107, 0, 0.1);
+            --shadow-medium: 0 8px 25px rgba(255, 107, 0, 0.15);
+            --shadow-strong: 0 12px 30px rgba(255, 107, 0, 0.2);
+            --glow-effect: 0 0 15px rgba(255, 138, 0, 0.5);
+            
+            /* Transições */
+            --transition-fast: 0.3s ease;
+            --transition-medium: 0.5s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--gray-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: var(--orange-gradient);
+            color: var(--white);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-strong);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .btn-glow {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 0, 0); }
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--orange-dark);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--gray-medium);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .highlight {
+            color: var(--orange-primary);
+            text-shadow: 0 2px 5px rgba(255, 107, 0, 0.2);
+        }
+        
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow-light);
+            z-index: 1000;
+            transition: all var(--transition-fast);
+        }
+        
+        header.scrolled {
+            padding: 15px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--orange-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .logo-text h1 {
+            font-size: 2rem;
+            background: var(--orange-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+        
+        .logo-text span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--orange-medium);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+        
+        nav a {
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 107, 0, 0.1);
+            color: var(--orange-primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--orange-primary);
+            cursor: pointer;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        #hero {
+            padding-top: 150px;
+            padding-bottom: 100px;
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.05) 0%, rgba(255, 138, 0, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            color: var(--gray-dark);
+        }
+        
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: var(--gray-medium);
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--orange-primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-medium);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero-graphic {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--orange-gradient);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.2;
+            top: 10%;
+            right: 10%;
+            z-index: 1;
+        }
+        
+        /* ===== CALCULATOR SECTION ===== */
+        #calculator {
+            background-color: var(--white);
+            border-radius: 30px;
+            margin: 0 20px;
+            box-shadow: var(--shadow-medium);
+            padding: 60px 40px;
+            position: relative;
+            z-index: 2;
+            margin-top: -50px;
+        }
+        
+        .calculator-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .calculator-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--orange-dark);
+        }
+        
+        .calculator-header p {
+            color: var(--gray-medium);
+            font-size: 1.1rem;
+        }
+        
+        .calculator-card {
+            background: var(--gray-light);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .calculator-controls {
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--gray-dark);
+        }
+        
+        .amount-slider {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .slider-container {
+            position: relative;
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(to right, var(--orange-light), var(--orange-primary), var(--orange-dark));
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            background: var(--white);
+            border-radius: 50%;
+            border: 3px solid var(--orange-primary);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slider-ticks {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: var(--gray-medium);
+        }
+        
+        .amount-display {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: var(--orange-primary);
+            margin: 20px 0;
+            text-shadow: 0 2px 5px rgba(255, 107, 0, 0.2);
+        }
+        
+        .term-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .term-option {
+            padding: 15px 10px;
+            background: var(--white);
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-weight: 600;
+        }
+        
+        .term-option:hover {
+            border-color: var(--orange-light);
+            color: var(--orange-primary);
+        }
+        
+        .term-option.active {
+            background: var(--orange-primary);
+            color: var(--white);
+            border-color: var(--orange-primary);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .calculator-results {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .result-row:last-child {
+            border-bottom: none;
+        }
+        
+        .result-row.total {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--orange-primary);
+        }
+        
+        .result-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tax-notice {
+            background-color: rgba(255, 107, 0, 0.1);
+            border-left: 4px solid var(--orange-primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== FORM SECTION ===== */
+        #application {
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.05) 0%, rgba(255, 138, 0, 0.1) 100%);
+        }
+        
+        .form-steps {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: all var(--transition-fast);
+        }
+        
+        .step.active .step-circle {
+            background: var(--orange-gradient);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .step.completed .step-circle {
+            background: var(--success);
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-medium);
+        }
+        
+        .step.active .step-label {
+            color: var(--orange-primary);
+        }
+        
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--gray-dark);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all var(--transition-fast);
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--orange-primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+        }
+        
+        .upload-area {
+            border: 3px dashed var(--orange-light);
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            background-color: rgba(255, 170, 51, 0.05);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            margin-bottom: 20px;
+        }
+        
+        .upload-area:hover {
+            background-color: rgba(255, 170, 51, 0.1);
+            border-color: var(--orange-primary);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--orange-medium);
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--gray-dark);
+        }
+        
+        .upload-hint {
+            font-size: 0.9rem;
+            color: var(--gray-medium);
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .btn-secondary {
+            background: var(--gray-light);
+            color: var(--gray-dark);
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        /* ===== PAYMENT PROOF SECTION ===== */
+        #payment-proof {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--white);
+            border-radius: 20px;
+            margin-top: 40px;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .payment-proof-header {
+            margin-bottom: 40px;
+        }
+        
+        .payment-proof-header h3 {
+            font-size: 2rem;
+            color: var(--orange-dark);
+            margin-bottom: 15px;
+        }
+        
+        .payment-proof-box {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            padding: 30px;
+            background: var(--gray-light);
+            border-radius: 15px;
+            border: 2px dashed var(--orange-light);
+        }
+        
+        .proof-uploaded {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .proof-preview {
+            max-width: 300px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+        
+        .proof-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .upload-success {
+            color: var(--success);
+            font-weight: 600;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        /* ===== FEATURES SECTION ===== */
+        #features {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background: var(--gray-light);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all var(--transition-fast);
+            border: 2px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-strong);
+            border-color: var(--orange-light);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--orange-gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--orange-dark);
+        }
+        
+        /* ===== TESTIMONIALS ===== */
+        #testimonials {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.05) 0%, rgba(255, 138, 0, 0.1) 100%);
+        }
+        
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 30px;
+            padding: 20px 10px;
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .testimonial-slider::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        
+        .testimonial-card {
+            min-width: 320px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--orange-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+        
+        .testimonial-rating {
+            color: var(--orange-light);
+            margin: 10px 0;
+        }
+        
+        /* ===== PAYMENT DETAILS ===== */
+        #payment-details {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 60px 0;
+        }
+        
+        .payment-details-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .payment-details-container h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+        
+        .payment-details-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .payment-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .payment-info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .payment-warning {
+            background: rgba(255, 107, 0, 0.2);
+            border-left: 4px solid var(--orange-primary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 25px;
+            text-align: left;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--gray-dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            background: var(--orange-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-logo p {
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+        
+        .footer-contact h3, .footer-links h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            transition: color var(--transition-fast);
+        }
+        
+        .footer-links a:hover {
+            color: var(--orange-light);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== MODAIS E NOTIFICAÇÕES ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: modalIn 0.5s ease;
+        }
+        
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .modal-icon.success {
+            color: var(--success);
+        }
+        
+        .modal-icon.error {
+            color: var(--error);
+        }
+        
+        .modal-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--error);
+        }
+        
+        .modal-content p {
+            margin-bottom: 25px;
+            color: var(--gray-medium);
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--white);
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1500;
+            animation: slideInRight 0.5s ease;
+            max-width: 350px;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .notification-content h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--gray-dark);
+        }
+        
+        .notification-content p {
+            font-size: 0.9rem;
+            color: var(--gray-medium);
+        }
+        
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                border-radius: 0 0 20px 20px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .step-indicator {
+                margin-bottom: 30px;
+            }
+            
+            .step-circle {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .form-step {
+                padding: 0 10px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .amount-display {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 14px 25px;
+                font-size: 1rem;
+            }
+            
+            .term-selector {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>TXENECA</h1>
+                    <span>Empréstimos 2026</span>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#calculator"><i class="fas fa-calculator"></i> Calculadora</a></li>
+                    <li><a href="#application"><i class="fas fa-file-signature"></i> Solicitar</a></li>
+                    <li><a href="#features"><i class="fas fa-star"></i> Vantagens</a></li>
+                    <li><a href="#payment-details"><i class="fas fa-credit-card"></i> Pagamento</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-content">
+            <h1>Realize seus <span class="highlight">sonhos</span> em 2026 com empréstimos rápidos e seguros</h1>
+            <p>Obtenha o valor que precisa em até 24 horas, com total transparência e as melhores condições do mercado</p>
+            
+            <a href="#calculator" class="btn btn-primary btn-glow">
+                <i class="fas fa-bolt"></i> Simular Agora
+            </a>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="statClients">0</span>
+                    <span class="stat-label">Clientes Satisfeitos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statApproved">0</span>
+                    <span class="stat-label">Empréstimos Aprovados</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="statTime">0</span>
+                    <span class="stat-label">Horas para Receber</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-graphic"></div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator">
+        <div class="calculator-wrapper">
+            <div class="calculator-header">
+                <h2><i class="fas fa-calculator"></i> Simule seu Empréstimo</h2>
+                <p>Descubra as condições perfeitas para o seu bolso</p>
+            </div>
+            
+            <div class="calculator-card">
+                <div class="calculator-controls">
+                    <div class="input-group">
+                        <label for="loanAmount">Valor do Empréstimo</label>
+                        <div class="amount-slider">
+                            <div class="slider-container">
+                                <input type="range" id="loanAmount" min="5000" max="200000" step="1000" value="5000">
+                            </div>
+                            <div class="slider-ticks">
+                                <span>5.000 MT</span>
+                                <span>100.000 MT</span>
+                                <span>200.000 MT</span>
+                            </div>
+                        </div>
+                        
+                        <div class="amount-display">
+                            <span id="loanAmountValue">5.000 MT</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Prazo de Pagamento</label>
+                        <div class="term-selector" id="termSelector">
+                            <div class="term-option active" data-term="4">4 meses</div>
+                            <div class="term-option" data-term="5">5 meses</div>
+                            <div class="term-option" data-term="6">6 meses</div>
+                            <div class="term-option" data-term="7">7 meses</div>
+                            <div class="term-option" data-term="8">8 meses</div>
+                            <div class="term-option" data-term="9">9 meses</div>
+                            <div class="term-option" data-term="10">10 meses</div>
+                            <div class="term-option" data-term="11">11 meses</div>
+                            <div class="term-option" data-term="12">12 meses</div>
+                            <div class="term-option" data-term="13">13 meses</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calculator-results">
+                    <div class="result-row">
+                        <div class="result-label">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <span>Valor Solicitado</span>
+                        </div>
+                        <span id="requestedAmount">5.000 MT</span>
+                    </div>
+                    
+                    <div class="result-row">
+                        <div class="result-label">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span>Taxa de Inscrição</span>
+                        </div>
+                        <span id="registrationFee">518 MT</span>
+                    </div>
+                    
+                    <div class="result-row">
+                        <div class="result-label">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Prazo</span>
+                        </div>
+                        <span id="loanTermDisplay">4 meses</span>
+                    </div>
+                    
+                    <div class="result-row">
+                        <div class="result-label">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Prestação Mensal</span>
+                        </div>
+                        <span id="monthlyPayment">1.525 MT</span>
+                    </div>
+                    
+                    <div class="result-row total">
+                        <div class="result-label">
+                            <i class="fas fa-file-signature"></i>
+                            <span>Total a Pagar</span>
+                        </div>
+                        <span id="totalAmount">6.100 MT</span>
+                    </div>
+                </div>
+                
+                <div class="tax-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <span><strong>Importante:</strong> A taxa de inscrição é paga separadamente e não é descontada do valor do empréstimo.</span>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="#application" class="btn btn-primary btn-glow">
+                        <i class="fas fa-file-signature"></i> Solicitar Agora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    <section id="application">
+        <div class="container">
+            <div class="section-title">
+                <h2>Solicite seu Empréstimo</h2>
+                <p>Preencha o formulário abaixo para iniciar sua solicitação</p>
+            </div>
+            
+            <div class="form-steps">
+                <div class="step-indicator">
+                    <div class="step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <span class="step-label">Dados Pessoais</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <span class="step-label">Documentação</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <span class="step-label">Pagamento</span>
+                    </div>
+                </div>
+                
+                <!-- Step 1: Personal Data -->
+                <div class="form-step active" id="step1">
+                    <form id="personalDataForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Nome Completo</label>
+                                <input type="text" id="fullName" placeholder="Digite seu nome completo" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Telefone</label>
+                                <input type="tel" id="phone" placeholder="Ex: 84 123 4567" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="province">Província</label>
+                                <select id="province" required>
+                                    <option value="">Selecione sua província</option>
+                                    <option value="maputo">Maputo</option>
+                                    <option value="gaza">Gaza</option>
+                                    <option value="inhambane">Inhambane</option>
+                                    <option value="sofala">Sofala</option>
+                                    <option value="manica">Manica</option>
+                                    <option value="tete">Tete</option>
+                                    <option value="zambezia">Zambézia</option>
+                                    <option value="nampula">Nampula</option>
+                                    <option value="niassa">Niassa</option>
+                                    <option value="cabo_delgado">Cabo Delgado</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="paymentMethod">Como deseja receber o valor?</label>
+                            <select id="paymentMethod" required>
+                                <option value="">Selecione uma opção</option>
+                                <option value="mpesa">M-PESA</option>
+                                <option value="emola">E-MOLA</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-navigation">
+                            <div></div> <!-- Espaço vazio para alinhar -->
+                            <button type="button" class="btn btn-primary next-step" data-next="step2">
+                                Continuar <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Step 2: Documentation -->
+                <div class="form-step" id="step2">
+                    <div class="form-group">
+                        <label>Documento de Identificação (BI)</label>
+                        
+                        <div class="upload-area" id="biFrontUpload">
+                            <div class="upload-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div class="upload-text">Clique para carregar a frente do BI</div>
+                            <div class="upload-hint">Formato: JPG, PNG (máx. 5MB)</div>
+                            <input type="file" id="biFront" accept="image/*" hidden>
+                        </div>
+                        
+                        <div id="biFrontPreview" class="proof-uploaded">
+                            <div class="proof-preview">
+                                <img id="biFrontImage" src="" alt="Frente do BI">
+                            </div>
+                            <div class="upload-success">
+                                <i class="fas fa-check-circle"></i> Frente do BI carregada com sucesso
+                            </div>
+                        </div>
+                        
+                        <div class="upload-area" id="biBackUpload" style="margin-top: 30px;">
+                            <div class="upload-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div class="upload-text">Clique para carregar o verso do BI</div>
+                            <div class="upload-hint">Formato: JPG, PNG (máx. 5MB)</div>
+                            <input type="file" id="biBack" accept="image/*" hidden>
+                        </div>
+                        
+                        <div id="biBackPreview" class="proof-uploaded">
+                            <div class="proof-preview">
+                                <img id="biBackImage" src="" alt="Verso do BI">
+                            </div>
+                            <div class="upload-success">
+                                <i class="fas fa-check-circle"></i> Verso do BI carregado com sucesso
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary prev-step" data-prev="step1">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                        <button type="button" class="btn btn-primary next-step" data-next="step3">
+                            Continuar <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Payment -->
+                <div class="form-step" id="step3">
+                    <div class="payment-proof-box">
+                        <h3>Taxa de Inscrição: <span id="dynamicFee">518 MT</span></h3>
+                        <p>Para prosseguir com sua solicitação, realize o pagamento da taxa de inscrição usando os dados abaixo:</p>
+                        
+                        <div style="background: rgba(255, 107, 0, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <h4><i class="fas fa-mobile-alt"></i> Dados para Pagamento</h4>
+                            <p style="font-size: 1.5rem; font-weight: 700; margin: 10px 0;">863684072</p>
+                            <p>MANUEL DOS SANTOS RODRIGUES</p>
+                        </div>
+                        
+                        <div class="upload-area" id="paymentProofUpload">
+                            <div class="upload-icon">
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            <div class="upload-text">Clique para carregar o comprovativo de pagamento</div>
+                            <div class="upload-hint">Faça uma foto ou screenshot do comprovativo</div>
+                            <input type="file" id="paymentProof" accept="image/*" hidden>
+                        </div>
+                        
+                        <div id="paymentProofPreview" class="proof-uploaded">
+                            <div class="proof-preview">
+                                <img id="paymentProofImage" src="" alt="Comprovativo de Pagamento">
+                            </div>
+                            <div class="upload-success">
+                                <i class="fas fa-check-circle"></i> Comprovativo carregado com sucesso
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-primary" id="submitProofBtn" style="margin-top: 20px; width: 100%;">
+                            <i class="fas fa-paper-plane"></i> ENVIAR FOTO DE COMPROVATIVO
+                        </button>
+                    </div>
+                    
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary prev-step" data-prev="step2">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Por que escolher a TXENECA?</h2>
+                <p>Conheça as vantagens que fazem da TXENECA a melhor escolha para seu empréstimo</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Aprovação Rápida</h3>
+                    <p>Resposta em até 24 horas para sua solicitação de empréstimo</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Segurança Total</h3>
+                    <p>Seus dados protegidos com criptografia avançada de ponta a ponta</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <h3>Taxas Justas</h3>
+                    <p>Juros fixos e transparentes, sem surpresas ou letras miúdas</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-check-alt"></i>
+                    </div>
+                    <h3>Pagamento Imediato</h3>
+                    <p>Receba diretamente no seu M-PESA ou E-MOLA após aprovação</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>O que nossos clientes dizem</h2>
+                <p>Histórias reais de pessoas que realizaram seus sonhos com a TXENECA</p>
+            </div>
+            
+            <div class="testimonials-container">
+                <div class="testimonial-slider">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">J</div>
+                            <div>
+                                <h4>João M.</h4>
+                                <p>Maputo</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Precisava de dinheiro para expandir meu pequeno negócio. Em 24 horas já tinha o valor na minha conta M-PESA. Processo muito simples!"</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">M</div>
+                            <div>
+                                <h4>Maria S.</h4>
+                                <p>Beira</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"A TXENECA salvou minha família em uma emergência médica. O processo foi rápido e o atendimento muito humano. Recomendo!"</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">C</div>
+                            <div>
+                                <h4>Carlos D.</h4>
+                                <p>Nampula</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Consegui pagar os estudos da minha filha com o empréstimo da TXENECA. As prestações cabem no meu orçamento e não tive complicações."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Details (Rodapé) -->
+    <section id="payment-details">
+        <div class="container">
+            <div class="payment-details-container">
+                <h2><i class="fas fa-credit-card"></i> Dados para Pagamento</h2>
+                <p>Realize o pagamento da taxa de inscrição usando as informações abaixo</p>
+                
+                <div class="payment-details-box">
+                    <div class="payment-info-item">
+                        <span><i class="fas fa-mobile-alt"></i> Número:</span>
+                        <strong>863684072</strong>
+                    </div>
+                    
+                    <div class="payment-info-item">
+                        <span><i class="fas fa-user"></i> Nome:</span>
+                        <strong>MANUEL DOS SANTOS RODRIGUES</strong>
+                    </div>
+                    
+                    <div class="payment-info-item">
+                        <span><i class="fas fa-info-circle"></i> Serviço:</span>
+                        <strong>M-PESA / E-MOLA</strong>
+                    </div>
+                </div>
+                
+                <div class="payment-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Informação importante:</strong> A taxa de inscrição é paga separadamente e não é descontada do valor do empréstimo. Todos os valores mostrados na calculadora já incluem juros fixos.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>TXENECA</h2>
+                    <p>Empréstimos Rápidos</p>
+                    <p>Versão 2026</p>
+                    <p>Seu futuro financeiro começa aqui</p>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contacto</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+258 86 368 4072</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>suporte@txeneca.co.mz</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Seg - Sex: 8h às 18h</span>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#calculator">Simulador</a></li>
+                        <li><a href="#application">Solicitar Empréstimo</a></li>
+                        <li><a href="#features">Vantagens</a></li>
+                        <li><a href="#payment-details">Dados de Pagamento</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2026 TXENECA - Todos os direitos reservados. Este site é apenas para fins ilustrativos.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modais -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Solicitação Enviada!</h3>
+            <p>Sua solicitação de empréstimo foi recebida com sucesso. Nossa equipe entrará em contato em até 24 horas para prosseguir com a análise.</p>
+            <button class="btn btn-primary" id="closeSuccessModal">OK</button>
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="errorModal">
+        <div class="modal-content">
+            <div class="modal-icon error">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>❌ ERRO NA SUA FOTO DE CONFIRMAÇÃO</h3>
+            <p>Por favor, pague a taxa de inscrição e tente novamente.</p>
+            <div style="background: #f8f8f8; padding: 15px; border-radius: 10px; margin: 20px 0; text-align: left;">
+                <p><strong>Número:</strong> 863684072</p>
+                <p><strong>Nome:</strong> MANUEL DOS SANTOS RODRIGUES</p>
+            </div>
+            <button class="btn btn-primary" id="closeErrorModal">Entendi, vou pagar agora</button>
+        </div>
+    </div>
+
+    <!-- Notifications Area -->
+    <div id="notificationsContainer"></div>
+
+    <script>
+        // ===== DADOS E CONFIGURAÇÕES =====
+        
+        // Tabela de taxas dinâmicas conforme valor do empréstimo
+        const feeTable = {
+            5000: 518,
+            8000: 599,
+            10000: 650,
+            12000: 720,
+            15000: 799,
+            20000: 899,
+            25000: 999,
+            30000: 1099,
+            37000: 1199,
+            50000: 1399,
+            64000: 1599,
+            68000: 1699,
+            86000: 1899,
+            100000: 1999,
+            120000: 2099,
+            135000: 2199,
+            168000: 2299,
+            189000: 2349,
+            200000: 2399
+        };
+        
+        // Tabela de empréstimos (valor solicitado : total a pagar por mês)
+        const loanTable = {
+            4: [
+                { amount: 5000, total: 6100 },
+                { amount: 6000, total: 7200 },
+                { amount: 8000, total: 9700 }
+            ],
+            5: [
+                { amount: 12000, total: 14000 },
+                { amount: 15000, total: 17500 }
+            ],
+            6: [
+                { amount: 25000, total: 28000 },
+                { amount: 37000, total: 41000 }
+            ],
+            7: [
+                { amount: 50000, total: 54100 },
+                { amount: 64000, total: 69000 }
+            ],
+            8: [
+                { amount: 68000, total: 76000 },
+                { amount: 86000, total: 97000 }
+            ],
+            9: [
+                { amount: 87000, total: 97100 },
+                { amount: 100000, total: 115000 }
+            ],
+            10: [
+                { amount: 120000, total: 135100 },
+                { amount: 135000, total: 156000 }
+            ],
+            11: [
+                { amount: 136000, total: 156100 },
+                { amount: 167000, total: 194000 }
+            ],
+            12: [
+                { amount: 168000, total: 194100 },
+                { amount: 189000, total: 227000 }
+            ],
+            13: [
+                { amount: 190000, total: 227100 },
+                { amount: 200000, total: 230000 }
+            ]
+        };
+        
+        // Dados para notificações automáticas
+        const notificationData = {
+            names: ["João", "Maria", "Carlos", "Ana", "Pedro", "Luísa", "Mário", "Sofia", "António", "Catarina"],
+            provinces: ["Maputo", "Nampula", "Beira", "Tete", "Quelimane", "Pemba", "Xai-Xai", "Chimoio", "Nacala", "Matola"],
+            amounts: [5000, 10000, 20000, 30000, 50000, 75000, 100000, 150000, 180000, 200000],
+            methods: ["M-PESA", "E-MOLA"]
+        };
+        
+        // ===== FUNÇÕES UTILITÁRIAS =====
+        
+        // Formatar valores monetários
+        function formatCurrency(amount) {
+            return amount.toLocaleString('pt-PT') + ' MT';
+        }
+        
+        // Encontrar a taxa mais próxima na tabela
+        function findClosestFee(amount) {
+            const amounts = Object.keys(feeTable).map(Number).sort((a, b) => a - b);
+            
+            // Encontrar o valor mais próximo
+            let closest = amounts[0];
+            for (let i = 0; i < amounts.length; i++) {
+                if (Math.abs(amounts[i] - amount) < Math.abs(closest - amount)) {
+                    closest = amounts[i];
+                }
+            }
+            
+            return feeTable[closest];
+        }
+        
+        // Calcular total a pagar baseado na tabela
+        function calculateTotal(amount, term) {
+            if (!loanTable[term]) return Math.round(amount * 1.2);
+            
+            const entries = loanTable[term];
+            let closest = entries[0];
+            
+            for (let entry of entries) {
+                if (Math.abs(entry.amount - amount) < Math.abs(closest.amount - amount)) {
+                    closest = entry;
+                }
+            }
+            
+            // Se o valor estiver dentro de 10% do valor da tabela, usar o valor da tabela
+            if (Math.abs(closest.amount - amount) / closest.amount < 0.1) {
+                return closest.total;
+            } else {
+                // Calcular com taxa aproximada de 20%
+                return Math.round(amount * 1.2);
+            }
+        }
+        
+        // ===== INICIALIZAÇÃO =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // ===== VARIÁVEIS GLOBAIS =====
+            let currentStep = 1;
+            let currentLoanAmount = 5000;
+            let currentTerm = 4;
+            
+            // ===== HEADER SCROLL EFFECT =====
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // ===== MOBILE MENU =====
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Fechar menu ao clicar em um link
+            document.querySelectorAll('#mainNav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // ===== ANIMAÇÃO DOS NÚMEROS NA HERO SECTION =====
+            function animateCounter(elementId, targetValue, duration = 2000) {
+                const element = document.getElementById(elementId);
+                const startValue = 0;
+                const increment = targetValue / (duration / 16); // 60fps
+                let currentValue = startValue;
+                
+                const timer = setInterval(() => {
+                    currentValue += increment;
+                    if (currentValue >= targetValue) {
+                        currentValue = targetValue;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(currentValue).toLocaleString();
+                }, 16);
+            }
+            
+            // Iniciar animação dos contadores
+            setTimeout(() => {
+                animateCounter('statClients', 12500);
+                animateCounter('statApproved', 8900);
+                animateCounter('statTime', 24);
+            }, 500);
+            
+            // ===== CALCULADORA =====
+            const loanAmountSlider = document.getElementById('loanAmount');
+            const loanAmountValue = document.getElementById('loanAmountValue');
+            const registrationFeeElement = document.getElementById('registrationFee');
+            const loanTermDisplay = document.getElementById('loanTermDisplay');
+            const requestedAmountElement = document.getElementById('requestedAmount');
+            const monthlyPaymentElement = document.getElementById('monthlyPayment');
+            const totalAmountElement = document.getElementById('totalAmount');
+            const dynamicFeeElement = document.getElementById('dynamicFee');
+            const termOptions = document.querySelectorAll('.term-option');
+            
+            // Atualizar calculadora
+            function updateCalculator() {
+                // Atualizar valor do empréstimo
+                currentLoanAmount = parseInt(loanAmountSlider.value);
+                loanAmountValue.textContent = formatCurrency(currentLoanAmount);
+                requestedAmountElement.textContent = formatCurrency(currentLoanAmount);
+                
+                // Atualizar taxa de inscrição
+                const fee = findClosestFee(currentLoanAmount);
+                registrationFeeElement.textContent = formatCurrency(fee);
+                dynamicFeeElement.textContent = formatCurrency(fee);
+                
+                // Atualizar prazo
+                loanTermDisplay.textContent = `${currentTerm} meses`;
+                
+                // Calcular total a pagar e prestação mensal
+                const total = calculateTotal(currentLoanAmount, currentTerm);
+                const monthly = Math.round(total / currentTerm);
+                
+                totalAmountElement.textContent = formatCurrency(total);
+                monthlyPaymentElement.textContent = formatCurrency(monthly);
+                
+                // Atualizar cor do slider
+                const percent = (currentLoanAmount - 5000) / (200000 - 5000) * 100;
+                loanAmountSlider.style.background = `linear-gradient(90deg, var(--orange-primary) 0%, var(--orange-primary) ${percent}%, #ddd ${percent}%, #ddd 100%)`;
+            }
+            
+            // Event listeners para o slider
+            loanAmountSlider.addEventListener('input', updateCalculator);
+            
+            // Event listeners para os prazos
+            termOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remover classe active de todos
+                    termOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Adicionar classe active ao selecionado
+                    this.classList.add('active');
+                    
+                    // Atualizar prazo atual
+                    currentTerm = parseInt(this.dataset.term);
+                    
+                    // Atualizar calculadora
+                    updateCalculator();
+                });
+            });
+            
+            // Inicializar calculadora
+            updateCalculator();
+            
+            // ===== FORMULÁRIO MULTI-ETAPAS =====
+            const steps = document.querySelectorAll('.step');
+            const formSteps = document.querySelectorAll('.form-step');
+            const nextButtons = document.querySelectorAll('.next-step');
+            const prevButtons = document.querySelectorAll('.prev-step');
+            
+            // Função para mostrar uma etapa específica
+            function showStep(stepNumber) {
+                // Atualizar indicador de etapas
+                steps.forEach(step => {
+                    const stepNum = parseInt(step.dataset.step);
+                    
+                    if (stepNum < stepNumber) {
+                        step.classList.add('completed');
+                        step.classList.remove('active');
+                    } else if (stepNum === stepNumber) {
+                        step.classList.add('active');
+                        step.classList.remove('completed');
+                    } else {
+                        step.classList.remove('active', 'completed');
+                    }
+                });
+                
+                // Mostrar a etapa do formulário correspondente
+                formSteps.forEach(step => {
+                    if (step.id === `step${stepNumber}`) {
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                    }
+                });
+                
+                // Atualizar etapa atual
+                currentStep = stepNumber;
+                
+                // Rolar suavemente para o topo do formulário
+                document.getElementById('application').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            
+            // Event listeners para botões "Próximo"
+            nextButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const nextStep = parseInt(this.dataset.next.replace('step', ''));
+                    showStep(nextStep);
+                });
+            });
+            
+            // Event listeners para botões "Voltar"
+            prevButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const prevStep = parseInt(this.dataset.prev.replace('step', ''));
+                    showStep(prevStep);
+                });
+            });
+            
+            // ===== UPLOAD DE IMAGENS =====
+            function setupFileUpload(uploadAreaId, fileInputId, previewId, imageId) {
+                const uploadArea = document.getElementById(uploadAreaId);
+                const fileInput = document.getElementById(fileInputId);
+                const preview = document.getElementById(previewId);
+                const imageElement = document.getElementById(imageId);
+                
+                uploadArea.addEventListener('click', function() {
+                    fileInput.click();
+                });
+                
+                fileInput.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            imageElement.src = e.target.result;
+                            preview.style.display = 'block';
+                            
+                            // Animar aparecimento
+                            preview.style.opacity = '0';
+                            preview.style.transform = 'translateY(10px)';
+                            
+                            setTimeout(() => {
+                                preview.style.transition = 'all 0.5s ease';
+                                preview.style.opacity = '1';
+                                preview.style.transform = 'translateY(0)';
+                            }, 10);
+                        };
+                        
+                        reader.readAsDataURL(this.files[0]);
+                    }
+                });
+            }
+            
+            // Configurar uploads
+            setupFileUpload('biFrontUpload', 'biFront', 'biFrontPreview', 'biFrontImage');
+            setupFileUpload('biBackUpload', 'biBack', 'biBackPreview', 'biBackImage');
+            setupFileUpload('paymentProofUpload', 'paymentProof', 'paymentProofPreview', 'paymentProofImage');
+            
+            // ===== ENVIO DO COMPROVATIVO =====
+            const submitProofBtn = document.getElementById('submitProofBtn');
+            const errorModal = document.getElementById('errorModal');
+            const successModal = document.getElementById('successModal');
+            const closeErrorModal = document.getElementById('closeErrorModal');
+            const closeSuccessModal = document.getElementById('closeSuccessModal');
+            
+            submitProofBtn.addEventListener('click', function() {
+                // Simular processamento por 7 segundos
+                submitProofBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ANALISANDO...';
+                submitProofBtn.disabled = true;
+                
+                // Simular análise por 7 segundos
+                setTimeout(() => {
+                    // Sempre mostrar erro (conforme especificação)
+                    errorModal.style.display = 'flex';
+                    
+                    // Resetar botão
+                    submitProofBtn.innerHTML = '<i class="fas fa-paper-plane"></i> ENVIAR FOTO DE COMPROVATIVO';
+                    submitProofBtn.disabled = false;
+                }, 7000);
+            });
+            
+            // Fechar modais
+            closeErrorModal.addEventListener('click', function() {
+                errorModal.style.display = 'none';
+            });
+            
+            closeSuccessModal.addEventListener('click', function() {
+                successModal.style.display = 'none';
+            });
+            
+            // Fechar modal ao clicar fora
+            window.addEventListener('click', function(event) {
+                if (event.target === errorModal) {
+                    errorModal.style.display = 'none';
+                }
+                if (event.target === successModal) {
+                    successModal.style.display = 'none';
+                }
+            });
+            
+            // ===== NOTIFICAÇÕES AUTOMÁTICAS =====
+            function createNotification() {
+                const container = document.getElementById('notificationsContainer');
+                
+                // Selecionar dados aleatórios
+                const name = notificationData.names[Math.floor(Math.random() * notificationData.names.length)];
+                const province = notificationData.provinces[Math.floor(Math.random() * notificationData.provinces.length)];
+                const amount = notificationData.amounts[Math.floor(Math.random() * notificationData.amounts.length)];
+                const method = notificationData.methods[Math.floor(Math.random() * notificationData.methods.length)];
+                
+                // Criar elemento da notificação
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.innerHTML = `
+                    <div class="notification-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="notification-content">
+                        <h4>Novo empréstimo aprovado!</h4>
+                        <p>${name} de ${province} recebeu ${formatCurrency(amount)} via ${method}</p>
+                    </div>
+                `;
+                
+                // Adicionar ao container
+                container.appendChild(notification);
+                
+                // Remover após 8 segundos
+                setTimeout(() => {
+                    notification.style.transition = 'all 0.5s ease';
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateX(100%)';
+                    
+                    setTimeout(() => {
+                        if (notification.parentNode === container) {
+                            container.removeChild(notification);
+                        }
+                    }, 500);
+                }, 8000);
+            }
+            
+            // Criar primeira notificação após 5 segundos
+            setTimeout(createNotification, 5000);
+            
+            // Criar notificações a cada 30-45 segundos
+            setInterval(createNotification, 30000 + Math.random() * 15000);
+            
+            // ===== SCROLL SUAVE =====
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Fechar menu mobile se aberto
+                        if (mainNav.classList.contains('active')) {
+                            mainNav.classList.remove('active');
+                            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                    }
+                });
+            });
+            
+            // ===== VALIDAÇÃO DO FORMULÁRIO =====
+            const personalDataForm = document.getElementById('personalDataForm');
+            
+            personalDataForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validar campos
+                const fullName = document.getElementById('fullName').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const province = document.getElementById('province').value;
+                const paymentMethod = document.getElementById('paymentMethod').value;
+                
+                if (!fullName || !phone || !email || !province || !paymentMethod) {
+                    alert('Por favor, preencha todos os campos obrigatórios.');
+                    return;
+                }
+                
+                // Se tudo estiver válido, mostrar modal de sucesso
+                successModal.style.display = 'flex';
+                
+                // Resetar formulário
+                personalDataForm.reset();
+                showStep(1);
+            });
+        });
+    </script>
+</body>
+</html>
